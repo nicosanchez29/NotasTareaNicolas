@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import javax.swing.JOptionPane;
 
 public class NotasTareaNicolas {
 
@@ -6,9 +6,9 @@ public class NotasTareaNicolas {
     public static double[] notas = new double[5];
 
     public static void main(String[] args) {
-        for (int i = 0; i < notas.length; i++) {
-            notas[i] = ingresarNota("Ingrese la nota del estudiante : ");
-        }
+
+        cargarNotas(notas);
+        double nota = ingresarNota("Ingrese la nota del estudiante: ");
         double promedio = calcularPromedio(notas);
         double mayor = encontrarNotaMayor(notas);
         double menor = encontrarNotaMenor(notas);
@@ -16,23 +16,54 @@ public class NotasTareaNicolas {
         resumen(notas, promedio, mayor, menor);
         notasGanadas(notas);
     }
-    public static double ingresarNota(String mensaje) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print(mensaje);
-        return scanner.nextDouble();
+
+
+    //      MÉTODOS        //
+
+    /**
+     * LLena el arreglo con las notas ingresadas por el usuario
+     * @param notas
+     */
+    public static void cargarNotas (double[]notas){
+        for (int i = 0; i < notas.length; i++) {
+            notas[i] = ingresarNota("Ingrese la nota del estudiante " + (i + 1) + ": ");
+        }
     }
-    public static double calcularPromedio(double[] notas){
-        double suma=0;
-        int contador=0;
-        for (int i = 0; i<notas.length;i++){
+
+    /**
+     * Solicita al usuario ingresar la nota
+     * @param mensaje Ingrese la nota del estudiante :
+     * @return la nota ingresada por el estudiante
+     */
+    public static double ingresarNota(String mensaje) {
+        String input = JOptionPane.showInputDialog( null,"Ingrese la nota del estuidante:");
+        double nota = Double.parseDouble(input);
+        return nota;
+    }
+
+    /**
+     * Calcula el promedio del estudiante
+     * @param notas
+     * @return promedio
+     */
+    public static double calcularPromedio(double[] notas) {
+        double suma = 0;
+        int contador = 0;
+        for (int i = 0; i < notas.length; i++) {
             suma += notas[i];
             contador++;
         }
-        double promedio = suma/contador;
+        double promedio = suma / contador;
         return promedio;
     }
 
-    public static double encontrarNotaMayor(double[] notas){
+
+    /**
+     * Encuentra la nota mayor del estudiante
+     * @param notas
+     * @return nota mayor
+     */
+    public static double encontrarNotaMayor(double[] notas) {
         double mayor = notas[0];
         for (int i = 1; i < notas.length; i++) {
             if (notas[i] > mayor) {
@@ -41,7 +72,14 @@ public class NotasTareaNicolas {
         }
         return mayor;
     }
-    public static double encontrarNotaMenor(double[] notas){
+
+
+    /**
+     * Encuentra la nota menor del estudiante
+     * @param notas
+     * @return nota menor
+     */
+    public static double encontrarNotaMenor(double[] notas) {
         double menor = notas[0];
         for (int i = 1; i < notas.length; i++) {
             if (notas[i] < menor) {
@@ -50,23 +88,43 @@ public class NotasTareaNicolas {
         }
         return menor;
     }
+
+
+    /**
+     * Ordena las notas en metodo borbuja
+     * @param notas
+     */
     public static void ordenarNotas(double[] notas) {
         for (int i = 0; i < notas.length - 1; i++) {
-            for (int j = i + 1; j < notas.length; j++) {
-                if (notas[i] > notas[j]) {
-                    double temp = notas[i];
-                    notas[i] = notas[j];
-                    notas[j] = temp;
+            for (int j = 0; j < notas.length - 1 - i; j++) {
+                if (notas[j] > notas[j + 1]) {
+                    double temp = notas[j];
+                    notas[j] = notas[j + 1];
+                    notas[j + 1] = temp;
                 }
             }
         }
     }
+
+
+    /**
+     * Resume toda la información
+     * @param notas
+     * @param promedio
+     * @param mayor
+     * @param menor
+     */
     public static void resumen(double[] notas, double promedio, double mayor, double menor) {
         System.out.println("Resumen de notas:");
         System.out.println("Promedio: " + promedio);
         System.out.println("Nota mayor: " + mayor);
         System.out.println("Nota menor: " + menor);
     }
+
+    /**
+     *Da la cantidad de notas ganadas
+     * @param notas
+     */
     public static void notasGanadas(double[] notas) {
         int contadorGanadas = 0;
         for (int i = 0; i < notas.length; i++) {
